@@ -59,11 +59,24 @@ test('no prompt in arguments or shell, plan mode by default', () => {
     const { args, input } = command(id, '', false, prompt)
     assert(!args.includes(prompt))
     assert(args.includes(id === 'agy' ? 'plan' : 'dontAsk'))
-    assert.equal(
-      id === 'agy' ? JSON.parse(input).message.content : input,
-      prompt,
-    )
+    const content = id === 'agy' ? JSON.parse(input).message.content : input
+    assert(content.endsWith(prompt))
   }
+})
+test('Antigravity keeps plan mode active and avoids tools that need approval', () => {
+  const read = command('agy', '', false, '/clear')
+  const write = command('agy', '', true, '/clear')
+  assert(!read.args.includes('--disable-slash-commands'))
+  assert(write.args.includes('--disable-slash-commands'))
+  assert(write.args.includes('accept-edits'))
+  for (const { args, input } of [read, write]) {
+    const { content } = JSON.parse(input).message
+    assert.doesNotMatch(content, /^\s*\//)
+    assert.match(content, /Do not run commands/)
+    assert(!args.includes('--dangerously-skip-permissions'))
+  }
+  assert.match(read.input, /Do not create, edit or delete files/)
+  assert.doesNotMatch(write.input, /Do not create, edit or delete files/)
 })
 test('cancel running process', async () => {
   const ctrl = new AbortController()

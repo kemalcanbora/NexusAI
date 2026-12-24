@@ -43,7 +43,7 @@ NexusAI uses the [Codex App Server](https://developers.openai.com/codex/app-serv
 
 - Model lists come from the installed tools. Access and billing depend on the provider, account and local configuration.
 - Click a usage ring for reset times and shared limits. Missing quota data remains unknown. Claude’s usage query is experimental and may require a CLI update.
-- Claude research uses WebSearch and WebFetch. The Claude app’s Research feature is separate. Claude shell access is disabled. Antigravity is instructed to use file tools only in workflows. Codex reports test commands and exit codes when available.
+- Claude research uses WebSearch and WebFetch. The Claude app’s Research feature is separate. Claude shell access is disabled. Antigravity is instructed to use file tools only. Codex reports test commands and exit codes when available.
 
 ## Privacy and permissions
 

@@ -98,6 +98,12 @@ async function status(id) {
     return 'Check failed'
   }
 }
+// Headless agy ends the turn without an answer when a tool needs approval.
+// The leading text also keeps a prompt from being read as a slash command.
+const agyRules = (write) =>
+  'Use built-in file tools only. Do not run commands or use run_command. If a step needs a command, name it in your answer instead.' +
+  (write ? '' : ' Do not create, edit or delete files.') +
+  '\n\n'
 function command(id, model, write, prompt, role) {
   const tools =
     role === 'Research'
@@ -127,7 +133,8 @@ function command(id, model, write, prompt, role) {
       '--sandbox',
       '--mode',
       write ? 'accept-edits' : 'plan',
-      '--disable-slash-commands',
+      // agy ignores plan mode when slash commands are disabled.
+      ...(write ? ['--disable-slash-commands'] : []),
       '--input-format',
       'stream-json',
       '--output-format',
@@ -139,7 +146,10 @@ function command(id, model, write, prompt, role) {
     args,
     input:
       id === 'agy'
-        ? JSON.stringify({ event: 'user', message: { content: prompt } }) + '\n'
+        ? JSON.stringify({
+            event: 'user',
+            message: { content: agyRules(write) + prompt },
+          }) + '\n'
         : prompt,
   }
 }
