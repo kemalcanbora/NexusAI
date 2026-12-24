@@ -1,0 +1,13 @@
+dist/
+node_modules/
+.idea/
+release/
+stage-*/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+docs/parallel-test.png

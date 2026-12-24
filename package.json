@@ -1,0 +1,31 @@
+{
+  "name": "nexus-ai",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "build": "tsc --noEmit && vite build && node bundle.mjs",
+    "test": "node --test test.cjs",
+    "smoke": "npm run build && electron . --smoke",
+    "package:mac": "npm run build && node package-mac.mjs",
+    "dmg:mac": "npm run package:mac && node dmg.mjs",
+    "icons": "node icons.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.358",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "electron": "^43.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0"
+  }
+}
